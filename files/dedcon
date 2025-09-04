@@ -1,0 +1,3 @@
+#!/bin/sh
+echo "Dedcon stub running"
+sleep infinity

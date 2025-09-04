@@ -1,0 +1,7 @@
+---
+__dedcon_packages:
+  - wget
+  - unzip
+__dedcon_binary_path: "/usr/local/bin/dedcon"
+__dedcon_config_dir: "/etc/dedcon"
+__dedcon_unit_path: "/etc/systemd/system/dedcon.service"

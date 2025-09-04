@@ -1,0 +1,5 @@
+---
+- name: Restart dedcon
+  ansible.builtin.service:
+    name: "{{ dedcon_service }}"
+    state: restarted

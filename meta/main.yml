@@ -1,17 +1,12 @@
 galaxy_info:
-  role_name: ansible-role-{{cookiecutter.setup_name | lower | replace(' ', '_')}}
-  author: kevit
-  description: This role install {{cookiecutter.setup_name}}
-  company: White Horse LLC
+  role_name: dedcon
+  namespace: kevit
+  author: sergey
+  description: "Role for installing and managing dedcon"
   license: MIT
-  min_ansible_version: 2.7
-
+  min_ansible_version: "2.12"
   platforms:
+    - name: Ubuntu
+      versions: ["all"]
     - name: EL
-      versions:
-        - 7
-
-  galaxy_tags:
-    - system
-
-dependencies: []
+      versions: ["all"]

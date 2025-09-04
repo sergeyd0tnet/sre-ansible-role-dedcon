@@ -1,0 +1,5 @@
+---
+dedcon_user: dedcon
+dedcon_group: dedcon
+dedcon_service: dedcon
+dedcon_port: 27960

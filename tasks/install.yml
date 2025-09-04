@@ -1,0 +1,27 @@
+---
+- name: Ensure system packages present (Debian/Ubuntu)
+  ansible.builtin.apt:
+    name: "{{ __dedcon_packages }}"
+    state: present
+    update_cache: true
+  when: ansible_os_family == 'Debian'
+
+- name: Ensure system packages present (RHEL family)
+  ansible.builtin.dnf:
+    name: "{{ __dedcon_packages }}"
+    state: present
+  when: ansible_os_family == 'RedHat'
+
+- name: Create user/group
+  ansible.builtin.user:
+    name: "{{ dedcon_user }}"
+    system: true
+    shell: /usr/sbin/nologin
+
+- name: Install dedcon stub binary
+  ansible.builtin.copy:
+    src: dedcon
+    dest: "{{ __dedcon_binary_path }}"
+    mode: '0755'
+    owner: root
+    group: root

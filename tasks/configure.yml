@@ -1,0 +1,34 @@
+---
+- name: Ensure config dir
+  ansible.builtin.file:
+    path: "{{ __dedcon_config_dir }}"
+    state: directory
+    owner: "{{ dedcon_user }}"
+    group: "{{ dedcon_group }}"
+    mode: '0750'
+
+- name: Render config
+  ansible.builtin.template:
+    src: config.ini.j2
+    dest: "{{ __dedcon_config_dir }}/config.ini"
+    owner: "{{ dedcon_user }}"
+    group: "{{ dedcon_group }}"
+    mode: '0640'
+  notify: Restart dedcon
+
+- name: Systemd unit
+  ansible.builtin.template:
+    src: dedcon.service.j2
+    dest: "{{ __dedcon_unit_path }}"
+    mode: '0644'
+  notify: Restart dedcon
+
+- name: Reload systemd
+  ansible.builtin.systemd:
+    daemon_reload: true
+
+- name: Enable & start service
+  ansible.builtin.service:
+    name: "{{ dedcon_service }}"
+    state: started
+    enabled: true

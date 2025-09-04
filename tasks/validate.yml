@@ -1,0 +1,11 @@
+---
+- name: Assert critical vars
+  ansible.builtin.assert:
+    that:
+      - dedcon_user | length > 0
+      - dedcon_group | length > 0
+      - dedcon_service | length > 0
+      - (dedcon_port | int) > 0
+      - __dedcon_binary_path is defined
+      - __dedcon_config_dir is defined
+      - __dedcon_unit_path is defined
